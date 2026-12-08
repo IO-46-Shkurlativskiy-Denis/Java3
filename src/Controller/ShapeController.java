@@ -1,5 +1,6 @@
 package Controller;
 
+import Lab5Files.FileManager;
 import Model.*;
 import View.ShapeView;
 
@@ -12,8 +13,18 @@ public class ShapeController {
         this.view = shapeView;
     }
 
-    public void run(){
-        Shape[] initialShapes = collection.getShapes();
+    public void run(String action, String filePath) {
+        Shape[] initialShapes;
+
+        if  (action.equals("save")) {
+            initialShapes = collection.getShapes();
+            FileManager.saveShapes(initialShapes, filePath);
+        }else if (action.equals("load")) {
+            initialShapes = FileManager.loadShapes(filePath);
+        }else{
+            System.out.println("Введіть параметр 'save' або 'load'");
+            return;
+        }
 
         view.printShapes(initialShapes);
         System.out.println("==============================");

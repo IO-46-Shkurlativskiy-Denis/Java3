@@ -21,6 +21,6 @@ public class Main {
         ShapeView view=new ShapeView();
         ShapeController controller=new ShapeController(collection,view);
 
-        controller.run();
+        controller.run("save", System.getProperty("user.dir")+"\\shapes.txt");
     }
 }

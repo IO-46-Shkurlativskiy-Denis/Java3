@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public class ShapeCollection{
-    private final Shape[] shapes;
+    private Shape[] shapes;
 
     public ShapeCollection(Shape[] shapes){
         this.shapes = Arrays.copyOf(shapes, shapes.length);
@@ -12,6 +12,10 @@ public class ShapeCollection{
 
     public Shape[] getShapes(){
         return Arrays.copyOf(shapes, shapes.length);
+    }
+
+    public void setShapes(Shape[] shapes){
+        this.shapes=shapes;
     }
 
     public double getTotalArea(){
